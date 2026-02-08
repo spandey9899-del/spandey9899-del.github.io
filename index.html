@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Brand Site</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section id="home" class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="hero-4k.mp4" type="video/mp4">
+        </video>
+        <h1>Welcome to [Brand Name]</h1>
+    </section>
+    <section id="products" class="product-grid">
+        <!-- Product cards with images -->
+    </section>
+    <footer>
+        <p>&copy; 2023 [Brand Name]</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+.hero-video {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover; /* Ensures 4K video scales properly */
+    position: absolute;
+    z-index: -1;
+}
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 40vh;
+    color: white;
+    font-size: 3rem;
+    animation: fadeIn 2s ease-in; /* GSAP can enhance this */
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 50px;
+}
+/* Parallax effect */
+.parallax {
+    background-attachment: fixed;
+    background-size: cover;
+    height: 50vh;
+}
+/* Responsive for 4K/8K displays */
+@media (min-resolution: 2dppx) { /* Retina/4K */
+    .hero-video { /* Optimize for high DPI */ }
+}// Parallax scrolling
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    document.querySelector('.parallax').style.transform = `translateY(${scrolled * 0.5}px)`;
+});
+
+// Three.js for 3D model (e.g., a floating clothing item)
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Add a cube or load a 3D model
+const geometry = new THREE.BoxGeometry();
+const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+camera.position.z = 5;
+
+function animate() {
+    requestAnimationFrame(animate);
+    cube.rotation.x += 0.01;
+    cube.rotation.y += 0.01;
+    renderer.render(scene, camera);
+}
+animate();
+
+// GSAP animation
+gsap.from('.hero h1', { duration: 2, opacity: 0, y: -50 });
